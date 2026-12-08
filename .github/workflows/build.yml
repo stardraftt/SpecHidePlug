@@ -9,19 +9,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Unzip source
-        run: unzip -o SpecTabHide-source.zip
-
+      - run: unzip -o SpecTabHide-source.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
-
-      - name: Build with Maven
-        run: mvn -B -f SpecTabHide/pom.xml clean package
-
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+      - run: gradle build
+        working-directory: SpecTabHide
       - uses: actions/upload-artifact@v4
         with:
           name: SpecTabHide
-          path: SpecTabHide/target/SpecTabHide-*.jar
+          path: SpecTabHide/build/libs/*.jar
